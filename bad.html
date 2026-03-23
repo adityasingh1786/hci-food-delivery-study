@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>food app</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="bad-body">
+
+    <div class="bad-header">
+        Welcome to food application. order here.
+        <br>
+        Search: <input type="text" id="search-input" onkeyup="searchMenu()">
+    </div>
+
+    <div class="bad-menu-container">
+        <marquee scrollamount="15">🔥 HURRY! ORDER NOW! 🔥 BUY FOOD HERE! 🔥 EXTRA FEES MAY APPLY! 🔥</marquee>
+        
+        <br><br>
+        <u><b>List of items to buy:</b></u>
+        <br><br>
+
+        {% for item in menu %}
+        <div class="bad-card">
+            <span>{{ item.icon }}</span>
+            <font size="2" color="blue">{{ item.name }}</font>
+            - <font size="1">Cat: {{ item.category }}</font>
+            - Price: {{ item.price }} Rs. 
+            
+            <button class="bad-btn" onclick="addToCart({{ item.id }}, '{{ item.name }}', {{ item.price }}, false)">
+                add
+            </button>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="bad-cart-hidden">
+        Cart summary:
+        <br>
+        Items added. 
+        <br><br>
+        <button class="bad-checkout-btn" onclick="checkout(false)">pay money</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

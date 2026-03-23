@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBites Premium - CSAI2200</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="good-body">
+
+    <header class="good-header" role="banner">
+        <h1>QuickBites.</h1>
+        <p>Premium experience, frictionless delivery.</p>
+        
+        <input 
+            type="search" 
+            id="search-input" 
+            placeholder="Search for cravings... (e.g., Pizza)" 
+            aria-label="Search the menu"
+            onkeyup="searchMenu()"
+        >
+    </header>
+
+    <main>
+        <div class="good-menu-grid" id="menu-grid" role="list">
+            
+            {% for item in menu %}
+            <article class="good-card" role="listitem">
+                <div class="card-content">
+                    <div class="item-icon">{{ item.icon or '🍴' }}</div>
+                    
+                    <h3 class="item-name">{{ item.name }}</h3>
+                    
+                    <p class="item-meta">
+                        <i>{{ item.category }}</i> | 
+                        <span aria-label="Rating {{ item.rating }} out of 5">{{ item.rating }} ⭐</span>
+                    </p>
+                    
+                    <p class="good-price">₹{{ item.price }}</p>
+                </div>
+
+                <button 
+                    class="good-btn" 
+                    aria-label="Add {{ item.name }} to cart"
+                    onclick="addToCart({{ item.id }}, '{{ item.name }}', {{ item.price }}, true)">
+                    Add to Tray
+                </button>
+            </article>
+            {% endfor %}
+            
+        </div>
+    </main>
+
+    <aside class="good-cart-sticky" aria-live="polite">
+        <div class="cart-summary">
+            <span style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; opacity: 0.7;">Your Order</span><br>
+            <strong><span id="cart-count">0</span> Items</strong> — <span id="cart-total">₹0</span>
+        </div>
+        
+        <button class="good-checkout-btn" onclick="checkout(true)">
+            Proceed to Checkout
+        </button>
+    </aside>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

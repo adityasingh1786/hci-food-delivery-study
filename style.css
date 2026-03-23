@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #ff5200; /* Modern Zomato/Swiggy Orange */
+    --dark: #101820;
+    --success: #00b386;
+    --bg-light: #f8fafc;
+    --glass: rgba(255, 255, 255, 0.85);
+    --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   THE "GOOD" DESIGN (Premium UI/UX)
+   ========================================= */
+
+.good-body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--dark);
+    padding-bottom: 120px;
+}
+
+/* Glassmorphism Header */
+.good-header {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.good-header h1 {
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.good-header input {
+    width: 100%;
+    max-width: 500px;
+    padding: 16px 24px;
+    border-radius: 50px;
+    border: 1px solid #e2e8f0;
+    margin-top: 20px;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.good-header input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(255, 82, 0, 0.15);
+}
+
+/* Grid System */
+.good-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Premium Product Cards */
+.good-card {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.good-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+}
+
+.item-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.good-price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+/* High-Affordance Button */
+.good-btn {
+    background-color: var(--dark);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.good-btn:hover {
+    background-color: var(--primary);
+    transform: scale(1.02);
+}
+
+/* Floating Sticky Cart */
+.good-cart-sticky {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    background: var(--dark);
+    color: white;
+    padding: 20px 32px;
+    border-radius: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    z-index: 2000;
+}
+
+.good-checkout-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.good-checkout-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+
+/* =========================================
+   THE "BAD" DESIGN (Purposeful Failures)
+   ========================================= */
+
+.bad-body {
+    font-family: "Times New Roman", serif;
+    background-color: #ffffcc;
+    color: #0000ff;
+}
+
+.bad-header {
+    background-color: #ff0000;
+    color: #00ff00;
+    font-size: 10px;
+    text-align: right;
+    padding: 2px;
+}
+
+.bad-header input {
+    background-color: #333;
+    color: white;
+    width: 100px;
+}
+
+.bad-card {
+    border: 3px dotted purple;
+    margin: 5px 0;
+    padding: 2px;
+    width: 100%;
+}
+
+.bad-btn {
+    background-color: transparent;
+    border: 1px solid gray;
+    color: gray;
+    font-size: 8px;
+    padding: 1px 4px;
+    cursor: crosshair;
+    margin-left: 50px;
+}
+
+.bad-cart-hidden {
+    margin-top: 1500px; /* High interaction cost */
+    font-size: 12px;
+    border: 1px solid black;
+    padding: 5px;
+}
